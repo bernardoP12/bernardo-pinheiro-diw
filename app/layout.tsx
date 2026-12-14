@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import Relogio from "@/components/Relogio/Relogio";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body className='flex flex-col justify-start gap-4 p-20 items-center min-h-screen'>
 
-        <header className="flex flex-col items-center">
+        <header className="flex flex-col items-center gap-6">
           <h1>React & Next.js</h1>
           <nav className="flex gap-4">
             <Link href="/">Intro</Link>
@@ -40,7 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
 
-        <footer>{data.getFullYear()}</footer>
+        <footer className="flex flex-col items-center">
+          <Relogio />
+          <p>{data.getFullYear()}</p>
+        </footer>
 
       </body>
     </html>
