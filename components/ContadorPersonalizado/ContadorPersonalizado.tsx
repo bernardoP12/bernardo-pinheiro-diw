@@ -9,15 +9,19 @@ export default function ContadorPersonalizado({ title }: { title: string }) {
     setLikes(Number(localStorage.getItem(`likes-${title}`)))
   }, [title])
 
-  function gostar() {
-    const novo = likes + 1
+  function guardar(novo: number) {
     setLikes(novo)
     localStorage.setItem(`likes-${title}`, String(novo))
   }
 
   return (
-    <button className="border rounded px-3 py-1 mt-2" onClick={gostar}>
-      ❤️ {likes}
-    </button>
+    <div className="flex gap-2 mt-2">
+      <button className="border rounded px-3 py-1" onClick={() => guardar(likes + 1)}>
+        ❤️ {likes}
+      </button>
+      <button className="border rounded px-3 py-1 disabled:opacity-50" onClick={() => guardar(likes - 1)} disabled={likes === 0}>
+        💔
+      </button>
+    </div>
   )
 }

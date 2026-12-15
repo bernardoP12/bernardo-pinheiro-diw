@@ -26,6 +26,11 @@ export default function Contador() {
     localStorage.setItem('historico', JSON.stringify(novoHistorico))
   }
 
+  function limpar() {
+    setHistorico([])
+    localStorage.setItem('historico', JSON.stringify([]))
+  }
+
   const cor = valor <= 3 ? 'text-red-500' : valor <= 7 ? 'text-yellow-500' : 'text-green-500'
 
   return (
@@ -36,6 +41,7 @@ export default function Contador() {
         <button className="border rounded px-3 py-1" onClick={() => atualizar(valor - 1)}>-1</button>
         <button className="border rounded px-3 py-1" onClick={() => atualizar(0)}>Reset</button>
         <button className="border rounded px-3 py-1" onClick={() => atualizar(valor + 1)}>+1</button>
+        <button className="border rounded px-3 py-1" onClick={limpar}>Limpar</button>
       </div>
 
       <ul>
