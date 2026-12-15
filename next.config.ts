@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    domains: ['deisishop.pw.deisi.ulusofona.pt'],
+  },
   turbopack: {
     rules: {
       "*.css": {
